@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a cat-eared clock -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#343a55" android:pathData="M24,0h60a24,24 0 0 1 24,24v60a24,24 0 0 1 -24,24h-60a24,24 0 0 1 -24,-24v-60a24,24 0 0 1 24,-24z" />
+    <path android:fillColor="#9db2ff" android:pathData="M26,50L28,20L52,34zM82,50L80,20L56,34z" />
+    <path android:fillColor="#ffffff" android:strokeColor="#9db2ff" android:strokeWidth="5" android:pathData="M54,30a28,28 0 1 0 0.01,0z" />
+    <path android:strokeColor="#15161c" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,42V58L65,65" />
+</vector>

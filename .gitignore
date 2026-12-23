@@ -1,0 +1,4 @@
+android/build/
+android/moe-clock.apk*
+*.jks
+*.pass

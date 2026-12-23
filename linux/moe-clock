@@ -1,0 +1,37 @@
+#!/bin/sh
+# Control the Moe-Counter desktop clock.
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/moe-counter-clock"
+autostart="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/moe-counter-clock.desktop"
+qs=$(command -v qs || command -v quickshell) || { echo "Quickshell is not installed: https://quickshell.org" >&2; exit 1; }
+
+usage() {
+    cat <<EOF
+Usage: moe-clock <command>
+  start | stop | restart   the clock
+  picker                   open or close the theme picker (starts the clock if needed)
+  next | prev              switch theme
+  set <theme>              use this theme
+  get | list               current theme, all themes
+  autostart on|off         start at login (KDE and other desktops that use ~/.config/autostart)
+EOF
+}
+call() { "$qs" -p "$dir" ipc call clock "$@"; }
+start() { mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/moe-counter-clock" && "$qs" -p "$dir" --no-duplicate --daemonize >/dev/null; }
+
+case "${1:-}" in
+    start) start ;;
+    stop) "$qs" -p "$dir" kill ;;
+    restart) "$qs" -p "$dir" kill >/dev/null 2>&1; sleep 0.5; start ;;
+    picker) call picker >/dev/null 2>&1 || { start && sleep 1 && call picker; } ;;
+    next | prev | get | list) call "$1" ;;
+    set) [ -n "${2:-}" ] || { usage >&2; exit 2; }; call set "$2" ;;
+    autostart)
+        case "${2:-}" in
+            on) mkdir -p "${autostart%/*}"
+                printf '[Desktop Entry]\nType=Application\nName=Moe-Counter clock\nExec="%s" start\n' "$(command -v "$0")" > "$autostart" ;;
+            off) rm -f "$autostart" ;;
+            *) usage >&2; exit 2 ;;
+        esac ;;
+    -h | --help | help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

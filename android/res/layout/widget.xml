@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center" android:orientation="vertical">
+    <ImageView android:id="@+id/clock" android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1"
+        android:scaleType="fitCenter" android:adjustViewBounds="true" android:contentDescription="Moe Clock" />
+    <TextClock android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:format12Hour="a  •  EEE, d/M" android:format24Hour="EEE, d/M" android:maxLines="1" android:paddingTop="2dp"
+        android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:shadowColor="#b0000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="4"
+        android:textColor="#ffffff" android:textSize="14dp" />
+</LinearLayout>
